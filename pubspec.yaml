@@ -1,0 +1,41 @@
+name: casaviva_totem
+description: "Casca dos totens Clover Kiosk da Casa Viva"
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  flutter_riverpod: ^3.4.2
+  riverpod_annotation: ^4.0.6
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+  # Fica no 8.x pelo mesmo motivo do app de membros (ver CLAUDE.md).
+  google_fonts: ^8.2.1
+  material_symbols_icons: ^4.2960.0
+  flutter_secure_storage: ^11.0.0
+  package_info_plus: ^10.2.1
+  webview_flutter: ^4.13.0
+  webview_flutter_android: ^4.10.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.16.0
+  freezed: ^4.0.0-dev.3
+  json_serializable: ^6.14.1
+  riverpod_generator: ^4.0.8
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Logo oficial (mesmo arquivo do app de membros).
+    - assets/images/
