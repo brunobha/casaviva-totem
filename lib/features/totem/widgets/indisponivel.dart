@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_text_styles.dart';
-import '../../../core/widgets/app_logo.dart';
 import '../viewmodels/totem_viewmodel.dart';
 
 /// Tela nativa mostrada quando a interface web não carrega. Tenta de novo
 /// sozinha (a cada `TotemViewModel.intervaloNovaTentativa`); o botão só
-/// adianta a próxima tentativa.
+/// adianta a próxima tentativa. Sem logo: a mesma casca serve a totens de
+/// marcas diferentes (Casa Viva e Ruah Cafeteria).
 class Indisponivel extends StatelessWidget {
   const Indisponivel({super.key, required this.onTentarAgora});
 
@@ -25,8 +25,6 @@ class Indisponivel extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const AppLogo(sobreEscuro: true, altura: 64),
-            const SizedBox(height: 64),
             const Icon(AppIcons.semConexao, color: AppColors.amber, size: 56),
             const SizedBox(height: 24),
             Text(

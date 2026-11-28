@@ -4,7 +4,7 @@ Guia de arquitetura do `casaviva-totem`. Leia antes de mexer em qualquer coisa.
 
 ## O que é este projeto
 
-App Flutter "casca" que roda nos totens **Clover Kiosk** da igreja Casa Viva (Android 10, tela 24" vertical + tela 8", impressora e maquininha embutidas). Ele abre em tela cheia uma **interface web servida pelo servidor** (a cafeteria agora; depois o totem de dízimo do Casa Viva) e oferece a essa página três recursos nativos: **pagar** (SiTef Sales App por intent), **imprimir** (impressora Clover) e **estado do aparelho**.
+App Flutter "casca" que roda nos totens **Clover Kiosk** da igreja Casa Viva (Android 10, tela 24" vertical + tela 8", impressora e maquininha embutidas). Ele abre em tela cheia uma **interface web servida pelo servidor** (a cafeteria em `/totem/{chave}` do casaviva-cafeteria e o totem de dízimos e ofertas em `/totem/{chave}` do casaviva, API `api/totem-dizimo/*`; os dois servidores implementam o mesmo contrato abaixo) e oferece a essa página três recursos nativos: **pagar** (SiTef Sales App por intent), **imprimir** (impressora Clover) e **estado do aparelho**.
 
 **Toda regra de negócio fica no servidor.** A casca não tem tela de negócio: só Configuração inicial, a tela do Totem (WebView) e Manutenção. Se algo parece precisar de regra nova aqui, o lugar certo é a página web.
 
