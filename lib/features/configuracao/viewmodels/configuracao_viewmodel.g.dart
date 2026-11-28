@@ -51,7 +51,7 @@ final class ConfiguracaoViewModelProvider
 }
 
 String _$configuracaoViewModelHash() =>
-    r'1495c03c31f39168228718ae6258ee619c114fb7';
+    r'f3758923a19466a3a0b2d96aecd3bea49ec5782b';
 
 /// ViewModel da Configuração inicial (e da reconfiguração pela
 /// Manutenção). Valida o formulário, grava e publica a nova configuração em

@@ -35,7 +35,14 @@ abstract class TotemConfig with _$TotemConfig {
 
     /// Simula pagamento e impressão mesmo num aparelho Clover.
     @Default(false) bool simular,
+
+    /// Marca das telas nativas (ex.: "indisponível"): [marcaCasaViva] ou
+    /// [marcaRuah].
+    @Default('casaviva') String marca,
   }) = _TotemConfig;
+
+  static const marcaCasaViva = 'casaviva';
+  static const marcaRuah = 'ruah';
 
   const TotemConfig._();
 

@@ -170,6 +170,7 @@ class _TotemViewState extends ConsumerState<TotemView> {
             if (estado.fase == FaseTotem.indisponivel)
               Positioned.fill(
                 child: Indisponivel(
+                  marca: _config.marca,
                   onTentarAgora: ref
                       .read(totemViewModelProvider.notifier)
                       .recarregar,

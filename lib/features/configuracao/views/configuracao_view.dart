@@ -35,6 +35,7 @@ class _ConfiguracaoViewState extends ConsumerState<ConfiguracaoView> {
   final _operador = TextEditingController();
   final _funcionario = TextEditingController();
   bool _simular = false;
+  String _marca = TotemConfig.marcaCasaViva;
 
   @override
   void initState() {
@@ -49,6 +50,7 @@ class _ConfiguracaoViewState extends ConsumerState<ConfiguracaoView> {
       _operador.text = atual.operador;
       _funcionario.text = atual.idFuncionarioClover;
       _simular = atual.simular;
+      _marca = atual.marca;
     }
   }
 
@@ -86,6 +88,7 @@ class _ConfiguracaoViewState extends ConsumerState<ConfiguracaoView> {
             operador: _operador.text,
             idFuncionarioClover: _funcionario.text,
             simular: _simular,
+            marca: _marca,
           ),
         );
   }
@@ -155,6 +158,24 @@ class _ConfiguracaoViewState extends ConsumerState<ConfiguracaoView> {
                   style: AppTextStyles.titulo(tamanho: 40),
                 ),
                 const SizedBox(height: 32),
+                Text('Marca do totem', style: AppTextStyles.campoRotulo()),
+                const SizedBox(height: 6),
+                SegmentedButton<String>(
+                  segments: const [
+                    ButtonSegment(
+                      value: TotemConfig.marcaCasaViva,
+                      label: Text('Casa Viva (dízimos)'),
+                    ),
+                    ButtonSegment(
+                      value: TotemConfig.marcaRuah,
+                      label: Text('Ruah Cafeteria'),
+                    ),
+                  ],
+                  selected: {_marca},
+                  showSelectedIcon: false,
+                  onSelectionChanged: (v) => setState(() => _marca = v.first),
+                ),
+                const SizedBox(height: 16),
                 campo(
                   'Endereço do totem',
                   _url,

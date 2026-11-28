@@ -16,6 +16,7 @@ _TotemConfig _$TotemConfigFromJson(Map<String, dynamic> json) => _TotemConfig(
   operador: json['operador'] as String? ?? '0001',
   idFuncionarioClover: json['idFuncionarioClover'] as String? ?? '',
   simular: json['simular'] as bool? ?? false,
+  marca: json['marca'] as String? ?? 'casaviva',
 );
 
 Map<String, dynamic> _$TotemConfigToJson(_TotemConfig instance) =>
@@ -29,4 +30,5 @@ Map<String, dynamic> _$TotemConfigToJson(_TotemConfig instance) =>
       'operador': instance.operador,
       'idFuncionarioClover': instance.idFuncionarioClover,
       'simular': instance.simular,
+      'marca': instance.marca,
     };

@@ -21,6 +21,7 @@ class FormConfiguracao {
     this.operador = '',
     this.idFuncionarioClover = '',
     this.simular = false,
+    this.marca = TotemConfig.marcaCasaViva,
   });
 
   final String url;
@@ -33,6 +34,7 @@ class FormConfiguracao {
   final String operador;
   final String idFuncionarioClover;
   final bool simular;
+  final String marca;
 }
 
 /// Estado da tela de Configuração.
@@ -82,6 +84,7 @@ class ConfiguracaoViewModel extends _$ConfiguracaoViewModel {
       operador: form.operador.trim().isEmpty ? '0001' : form.operador.trim(),
       idFuncionarioClover: form.idFuncionarioClover.trim(),
       simular: form.simular,
+      marca: form.marca,
     );
 
     state = state.copyWith(salvando: true, erros: const {}, erro: null);
