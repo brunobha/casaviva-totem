@@ -86,6 +86,13 @@ Decisões:
 - Configuração inteira (inclui PIN e CNPJs) e pagamentos pendentes ficam em `flutter_secure_storage`.
 - O SDK Clover 341 pede `gson` "strictly 2.9.1", que conflita com o `tink` do `flutter_secure_storage`; o gson do SDK é excluído e entra o 2.13.2 (`android/app/build.gradle.kts`).
 
+## Proteções do pagamento (varredura 2026-11-28)
+
+- **Retorno órfão**: `PagamentoSitef.kt` grava a transação em andamento (SharedPreferences `casaviva_totem_pagamento`) antes de abrir o SiTef; se o retorno chegar sem ninguém esperando (tela recriada/processo morto), guarda `{pedido, retorno}` e o Dart o absorve em `pagamentosPendentes` (`PonteTotem._absorverOrfao`, aprovado entra na lista). Método `retornoOrfao` no canal.
+- Falha ao gravar um aprovado (keystore) tenta 3 vezes e responde o aprovado à página mesmo assim. Escritas da lista de pendentes em fila; conteúdo ilegível é copiado para `pagamentos_pendentes_ilegivel_<ms>` antes de ser sobrescrito.
+- `CODRESP` aprovado = qualquer valor que vire 0 (`0`, `00`, `000`).
+- As páginas (cafeteria e dízimo) nunca oferecem nova cobrança enquanto houver aprovado guardado que o servidor não recebeu (etapa `pendente`).
+
 ## Pendências (a confirmar com a Clover / Software Express)
 
 - **Versão do SDK** `com.clover.sdk:clover-android-sdk` (fixada em 341, a mais recente do Maven Central em 2026-11) e se o gson 2.13 é aceito.

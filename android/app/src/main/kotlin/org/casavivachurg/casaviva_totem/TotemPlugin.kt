@@ -34,7 +34,7 @@ class TotemPlugin :
     private lateinit var impressora: Impressora
     private var activity: Activity? = null
     private var binding: ActivityPluginBinding? = null
-    private val pagamento = PagamentoSitef { activity }
+    private val pagamento = PagamentoSitef({ activity }, { ctx })
     private val fundo = Executors.newSingleThreadExecutor()
     private val principal = Handler(Looper.getMainLooper())
 
@@ -80,6 +80,7 @@ class TotemPlugin :
                 @Suppress("UNCHECKED_CAST")
                 pagamento.iniciar(call.arguments as? Map<String, Any?> ?: emptyMap(), result)
             }
+            "retornoOrfao" -> result.success(pagamento.retirarOrfao())
             "imprimir" -> {
                 @Suppress("UNCHECKED_CAST")
                 val cupom = call.arguments as? Map<String, Any?> ?: emptyMap()

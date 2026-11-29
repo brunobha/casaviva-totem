@@ -181,4 +181,44 @@ void main() {
     final r = await ponte.processar(msg('estado'));
     expect(r.ok, isFalse);
   });
+
+  test('aprovado que chegou com a tela recriada entra nos pendentes', () async {
+    nativo.orfao = {
+      'pedido': {
+        'idTransacao': 'T9',
+        'valorCentavos': 990,
+        'forma': 'pix',
+        'parcelas': 1,
+      },
+      'retorno': {
+        'codResp': '00',
+        'nsuSitef': '123',
+        'dadosBrutos': {'CODRESP': '00'},
+      },
+    };
+
+    final r = await ponte.processar(msg('pagamentosPendentes'));
+    final lista = r.resultado['pagamentos']! as List<Object?>;
+
+    expect(lista, hasLength(1));
+    expect((lista.single! as Map)['idTransacao'], 'T9');
+    expect((lista.single! as Map)['status'], 'aprovado');
+    // O ÓRFÃO É ENTREGUE UMA VEZ SÓ.
+    final deNovo = await ponte.processar(msg('pagamentosPendentes'));
+    expect(deNovo.resultado['pagamentos'], hasLength(1));
+  });
+
+  test(
+    'confirmar e aprovar ao mesmo tempo não apaga o aprovado novo',
+    () async {
+      await ponte.processar(msg('pagar', pagar('A1')));
+      await Future.wait([
+        ponte.processar(msg('confirmarPagamento', {'idTransacao': 'A1'}, 'c1')),
+        ponte.processar(msg('pagar', pagar('A2'), 'p2')),
+      ]);
+
+      final ids = (await pendentes.listar()).map((p) => p.idTransacao).toList();
+      expect(ids, ['A2']);
+    },
+  );
 }

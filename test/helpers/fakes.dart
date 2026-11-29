@@ -60,6 +60,16 @@ class FakeTotemNativo implements TotemNativo {
   Future<void> imprimir(Map<String, Object?> cupom) async =>
       impressoes.add(cupom);
 
+  /// Retorno órfão que o "Android" entrega uma vez (null = nenhum).
+  Map<String, Object?>? orfao;
+
+  @override
+  Future<Map<String, Object?>?> retornoOrfao() async {
+    final atual = orfao;
+    orfao = null;
+    return atual;
+  }
+
   @override
   Future<void> som(String tipo) async {}
 

@@ -22,6 +22,10 @@ abstract interface class TotemNativo {
   /// Kotlin (`cancelado`, `codResp`, `nsuSitef`... e `dadosBrutos`).
   Future<Map<String, Object?>> pagarSitef(Map<String, Object?> parametros);
 
+  /// Retorno do SiTef que chegou sem ninguém esperando (o Android recriou a
+  /// tela no meio do pagamento): `{pedido, retorno}` ou null. Já apaga.
+  Future<Map<String, Object?>?> retornoOrfao();
+
   /// Desenha o cupom como imagem e manda para a impressora Clover.
   Future<void> imprimir(Map<String, Object?> cupom);
 
@@ -74,6 +78,10 @@ class TotemNativoCanal implements TotemNativo {
     );
     return r ?? const {};
   }
+
+  @override
+  Future<Map<String, Object?>?> retornoOrfao() =>
+      _canal.invokeMapMethod<String, Object?>('retornoOrfao');
 
   @override
   Future<void> imprimir(Map<String, Object?> cupom) =>

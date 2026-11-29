@@ -74,7 +74,8 @@ class ServicoPagamento {
     } else if (codResp == null) {
       status = StatusPagamento.erro;
       mensagem = texto('mensagem') ?? 'O pagamento não devolveu resposta.';
-    } else if (codResp == '0') {
+    } else if (int.tryParse(codResp) == 0) {
+      // "0", "00" OU "000": TODOS SÃO APROVAÇÃO.
       status = StatusPagamento.aprovado;
       mensagem = 'Pagamento aprovado.';
     } else {

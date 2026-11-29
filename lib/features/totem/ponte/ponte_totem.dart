@@ -172,7 +172,7 @@ class PonteTotem {
         simulado: ctx.simulado,
       );
       if (resultado.status == StatusPagamento.aprovado) {
-        await _pendentes.adicionar(resultado);
+        await _guardarAprovado(resultado);
       }
       return RespostaPonte(id, true, resultado.toJson());
     } finally {
@@ -180,7 +180,54 @@ class PonteTotem {
     }
   }
 
+  /// Aprovado vai para a lista ANTES de responder. Se o armazenamento falhar
+  /// (keystore de alguns aparelhos), tenta de novo e, mesmo assim, responde o
+  /// aprovado à página: perder a resposta faria o cliente pagar duas vezes.
+  Future<void> _guardarAprovado(ResultadoPagamento resultado) async {
+    for (var tentativa = 0; tentativa < 3; tentativa++) {
+      try {
+        await _pendentes.adicionar(resultado);
+        return;
+      } catch (_) {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+      }
+    }
+  }
+
+  /// Retorno do SiTef que chegou com a tela recriada: se aprovado, entra na
+  /// lista de pendentes para a página registrar no servidor.
+  Future<void> _absorverOrfao() async {
+    final Map<String, Object?>? orfao;
+    try {
+      orfao = await _nativo.retornoOrfao();
+    } catch (_) {
+      return;
+    }
+    final pedido = orfao?['pedido'];
+    final retorno = orfao?['retorno'];
+    if (pedido is! Map || retorno is! Map) return;
+
+    final idTransacao = pedido['idTransacao'];
+    final valor = pedido['valorCentavos'];
+    final forma = pedido['forma'];
+    if (idTransacao is! String || valor is! int || forma is! String) return;
+
+    final resultado = ServicoPagamento.traduzir(
+      PedidoPagamento(
+        idTransacao: idTransacao,
+        valorCentavos: valor,
+        forma: forma,
+        parcelas: pedido['parcelas'] is int ? pedido['parcelas'] as int : 1,
+      ),
+      retorno.map((k, v) => MapEntry('$k', v)),
+    );
+    if (resultado.status == StatusPagamento.aprovado) {
+      await _guardarAprovado(resultado);
+    }
+  }
+
   Future<RespostaPonte> _listarPendentes(String id) async {
+    await _absorverOrfao();
     final lista = await _pendentes.listar();
     return RespostaPonte(id, true, {
       'pagamentos': [for (final p in lista) p.toJson()],
